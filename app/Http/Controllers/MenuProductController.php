@@ -8,9 +8,11 @@ use Illuminate\Http\Request;
 class MenuProductController extends Controller
 {
     public function index() {
-        return response()->json(MenuProduct::all());
-    }
-
+    // Eager load both 'menu' and 'product'
+    $menuProducts = MenuProduct::with(['menu', 'product'])->get();
+    
+    return response()->json($menuProducts);
+}
 
     /**
      * Show the form for creating a new resource.
@@ -43,11 +45,11 @@ class MenuProductController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(MenuProduct $menuProduct)
-    {
-        return response()->json($menuProduct->toArray(), 200); 
-    }
-
+    public function show(MenuProduct $menuProduct) 
+{
+    // Load the relationships onto the already-retrieved model
+    return response()->json($menuProduct->load(['menu', 'product']), 200); 
+}
     /**
      * Show the form for editing the specified resource.
      */

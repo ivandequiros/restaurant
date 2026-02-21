@@ -40,9 +40,8 @@ class MenuController extends Controller
      * Display the specified resource.
      */
     public function show(Menu $menu) {
-        return response()->json($menu);
-    }
-
+    return response()->json($menu->load('products'));
+}
 
     /**
      * Show the form for editing the specified resource.
